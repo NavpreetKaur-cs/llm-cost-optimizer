@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Plus, Trash2 } from "lucide-react";
 
 import type { Workload } from "../../types/workload";
 import WorkloadCard from "./WorkloadCard";
+
+const STORAGE_KEY = "tokenwise_workloads";
 
 const createWorkload = (): Workload => ({
   id: crypto.randomUUID(),
@@ -17,11 +19,33 @@ const createWorkload = (): Workload => ({
   batchEligible: 0
 });
 
+const loadWorkloads = (): Workload[] => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+      return [createWorkload()];
+    }
+
+    const parsed = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) {
+      return [createWorkload()];
+    }
+
+    return parsed;
+  } catch {
+    return [createWorkload()];
+  }
+};
+
 const WorkloadForm = () => {
 
-  const [workloads, setWorkloads] = useState<Workload[]>([
-    createWorkload()
-  ]);
+  const [workloads, setWorkloads] = useState<Workload[]>(loadWorkloads);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(workloads));
+  }, [workloads]);
 
   const updateWorkload = (updated: Workload) => {
     setWorkloads((prev) =>
@@ -42,7 +66,9 @@ const WorkloadForm = () => {
   };
 
   const clearWorkloads = () => {
-    setWorkloads([createWorkload()]);
+    const emptyWorkload = [createWorkload()];
+
+    setWorkloads(emptyWorkload);
   };
 
   return (
