@@ -5,7 +5,7 @@ interface Props {
 }
 
 const models: Record<string, string[]> = {
-  OpenAI: [
+  "OpenAI": [
     "GPT-4.1",
     "GPT-4.1 mini",
     "GPT-4.1 nano",
@@ -13,27 +13,31 @@ const models: Record<string, string[]> = {
     "GPT-4o mini"
   ],
 
-  Anthropic: [
+  "Anthropic": [
     "Claude Sonnet 4",
     "Claude Haiku 4.5",
     "Claude Opus 4.1"
   ],
 
-  Google: [
+  "Google": [
     "Gemini 2.5 Pro",
     "Gemini 2.5 Flash",
     "Gemini 2.5 Flash-Lite"
   ],
 
-  DeepSeek: [
+  "DeepSeek": [
     "DeepSeek V3",
     "DeepSeek R1"
   ],
 
-  Mistral: [
+  "Mistral": [
     "Mistral Large",
     "Mistral Small",
     "Codestral"
+  ],
+  "Groq/Together": [
+    "Groq Together Model A",
+    "Groq Together Model B"
   ]
 };
 

@@ -8,7 +8,8 @@ const providers = [
   "Anthropic",
   "Google",
   "DeepSeek",
-  "Mistral"
+  "Mistral",
+  "Groq/Together"
 ];
 
 const ProviderSelect = ({ value, onChange }: Props) => {
